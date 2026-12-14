@@ -259,6 +259,7 @@ def scan(root: str, vendored: bool = False) -> Report:
     findings: List[Finding] = []
     n_files = n_src = n_build = loc = 0
     uses_socket: Optional[Finding] = None
+    uses_socket_secondary = False
     links_socket = False
     config_subs = []
     suppressed: Dict[str, int] = {}
@@ -278,12 +279,14 @@ def scan(root: str, vendored: bool = False) -> Report:
             except OSError:
                 continue
             loc += body.count("\n")
-            if uses_socket is None and not is_platform_file(rel):
+            secondary = re.search(r"(^|/)(examples?|samples?|tests?|demo|tools)/", rel.replace(os.sep, "/"))
+            if (uses_socket is None or (uses_socket_secondary and not secondary)) and not is_platform_file(rel):
                 clean = strip_comments(body, strings=True).splitlines()
                 act = active_lines(clean)
                 for i, l in enumerate(clean):
                     if act[i] and SOCKET_USE.search(l):
                         uses_socket = Finding("QNXB01", "blocker", rel, i + 1, body.splitlines()[i].strip()[:160])
+                        uses_socket_secondary = bool(secondary)
                         break
         elif BUILD_NAMES.match(name):
             n_build += 1

@@ -60,7 +60,7 @@ Scanned upstream commit `5e38c7a` with `portscout scan`.
 - qnx-ports/mosquitto client/CMakeLists.txt: `if (QNX) target_link_libraries(mosquitto_pub socket)`
 - qnx-ports/libevent CMakeLists.txt: "The socket functions live in libsocket, not libc."
 
-- `examples/arm-authorizer.cpp:353` `fd = socket(AF_INET, SOCK_STREAM, 0);`
+- `src/endpoint.cpp:1135` `fd = socket(AF_INET6, SOCK_DGRAM, 0);`
 
 ## QNX015: glibc-only allocator and process APIs
 

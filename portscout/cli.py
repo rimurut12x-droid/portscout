@@ -19,7 +19,7 @@ def cmd_scan(a):
     elif a.format == "html":
         body = report.as_html(rep, limit=a.limit)
     else:
-        body = report.text(rep, limit=a.limit, color=None if not a.no_color else False)
+        body = report.text(rep, limit=a.limit, color=True if a.color else (False if a.no_color else None))
     if a.output:
         with open(a.output, "w") as f:
             f.write(body)
@@ -79,6 +79,7 @@ def main(argv=None):
     s.add_argument("-n", "--limit", type=int, default=3, help="locations shown per rule")
     s.add_argument("--fail-on", choices=["blocker", "warn", "check"], help="exit 1 when findings at this level exist (CI)")
     s.add_argument("--no-color", action="store_true")
+    s.add_argument("--color", action="store_true", help="force ANSI colour (e.g. in CI logs)")
     s.add_argument("--vendored", action="store_true", help="also scan third_party/, vendor/, deps/ ...")
     s.set_defaults(fn=cmd_scan)
 

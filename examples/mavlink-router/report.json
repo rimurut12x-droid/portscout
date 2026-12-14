@@ -18,20 +18,6 @@
   },
   "findings": [
     {
-      "rule": "QNXB01",
-      "severity": "blocker",
-      "file": "examples/arm-authorizer.cpp",
-      "line": 353,
-      "text": "fd = socket(AF_INET, SOCK_STREAM, 0);",
-      "title": "Socket API used but libsocket is never linked",
-      "why": "On QNX the BSD socket functions (socket, getaddrinfo, inet_ntop, ...) live in libsocket, not libc. Linking fails with undefined references.",
-      "fix": "Add `if(QNX) target_link_libraries(<target> socket) endif()` (CMake) or `LIBS += -lsocket` (make/autotools).",
-      "evidence": [
-        "qnx-ports/mosquitto client/CMakeLists.txt: `if (QNX) target_link_libraries(mosquitto_pub socket)`",
-        "qnx-ports/libevent CMakeLists.txt: \"The socket functions live in libsocket, not libc.\""
-      ]
-    },
-    {
       "rule": "QNX010",
       "severity": "check",
       "file": "examples/px4-offboard-mode.cpp",
@@ -80,6 +66,20 @@
         "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
         "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
         "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNXB01",
+      "severity": "blocker",
+      "file": "src/endpoint.cpp",
+      "line": 1135,
+      "text": "fd = socket(AF_INET6, SOCK_DGRAM, 0);",
+      "title": "Socket API used but libsocket is never linked",
+      "why": "On QNX the BSD socket functions (socket, getaddrinfo, inet_ntop, ...) live in libsocket, not libc. Linking fails with undefined references.",
+      "fix": "Add `if(QNX) target_link_libraries(<target> socket) endif()` (CMake) or `LIBS += -lsocket` (make/autotools).",
+      "evidence": [
+        "qnx-ports/mosquitto client/CMakeLists.txt: `if (QNX) target_link_libraries(mosquitto_pub socket)`",
+        "qnx-ports/libevent CMakeLists.txt: \"The socket functions live in libsocket, not libc.\""
       ]
     },
     {

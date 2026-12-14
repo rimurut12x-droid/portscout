@@ -244,7 +244,7 @@ BUILD_RULES = [
 ALL_RULES = SOURCE_RULES + BUILD_RULES
 BY_ID = {r.id: r for r in ALL_RULES}
 
-SOCKET_USE = re.compile(r"\b(socket|getaddrinfo|inet_ntop|inet_pton|gethostbyname|setsockopt|bind|connect|accept)\s*\(")
+SOCKET_USE = re.compile(r"(?<![\w:.>])(socket|getaddrinfo|inet_ntop|inet_pton|gethostbyname|setsockopt|getsockopt|recvfrom|sendto|accept)\s*\(")
 SOCKET_LINK = re.compile(
     r"-lsocket\b|"
     r"(target_link_libraries|link_libraries|LIBS|LDLIBS|LDADD|find_library|AC_SEARCH_LIBS|AC_CHECK_LIB|"

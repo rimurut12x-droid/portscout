@@ -18,7 +18,7 @@ Readiness: **46/100** (9 blockers, 1 warnings, 6 to check).
 
 - [ ] **QNX001 epoll is not available on QNX** (blocker). Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical. At: `src/endpoint.cpp:37`, `src/mainloop.cpp:22`, `src/mainloop.cpp:91` (+4)
 - [ ] **QNX002 Linux kernel headers (<linux/...>)** (blocker). Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager). At: `src/endpoint.cpp:30`
-- [ ] **QNXB01 Socket API used but libsocket is never linked** (blocker). Add `if(QNX) target_link_libraries(<target> socket) endif()` (CMake) or `LIBS += -lsocket` (make/autotools). At: `examples/arm-authorizer.cpp:353`
+- [ ] **QNXB01 Socket API used but libsocket is never linked** (blocker). Add `if(QNX) target_link_libraries(<target> socket) endif()` (CMake) or `LIBS += -lsocket` (make/autotools). At: `src/endpoint.cpp:1135`
 - [ ] **QNX015 glibc-only allocator and process APIs** (warn). Guard with `#ifdef __GLIBC__`; use getprogname() for the program name. At: `src/main.cpp:92`
 - [ ] **QNX010 eventfd / timerfd / signalfd** (check). Check your SDP headers. Portable replacements: a pipe for eventfd, timer_create() with a sigevent pulse for timerfd, sigwaitinfo() for signalfd. At: `examples/px4-offboard-mode.cpp:47`, `examples/px4-offboard-mode.cpp:630`, `src/mainloop.cpp:23` (+1)
 - [ ] **QNX019 MSG_NOSIGNAL / SOCK_CLOEXEC / accept4 / pipe2** (check). Verify each symbol in your SDP 8.0 headers; fall back to fcntl(FD_CLOEXEC/O_NONBLOCK) and SO_NOSIGPIPE or SIGPIPE ignore. At: `src/endpoint.cpp:1538`, `src/mainloop.cpp:475`

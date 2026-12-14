@@ -56,7 +56,7 @@ code{font-family:ui-monospace,Menlo,monospace;color:#79c0ff}.src{color:var(--dim
   <p><b>Why</b> On QNX the BSD socket functions (socket, getaddrinfo, inet_ntop, ...) live in libsocket, not libc. Linking fails with undefined references.</p>
   <p><b>Fix</b> Add `if(QNX) target_link_libraries(&lt;target&gt; socket) endif()` (CMake) or `LIBS += -lsocket` (make/autotools).</p>
   <div class=ev><b>Seen in qnx-ports</b><ul><li>qnx-ports/mosquitto client/CMakeLists.txt: `if (QNX) target_link_libraries(mosquitto_pub socket)`</li><li>qnx-ports/libevent CMakeLists.txt: &quot;The socket functions live in libsocket, not libc.&quot;</li></ul></div>
-  <ul class=hits><li><code>examples/arm-authorizer.cpp:353</code> <span class=src>fd = socket(AF_INET, SOCK_STREAM, 0);</span></li></ul>
+  <ul class=hits><li><code>src/endpoint.cpp:1135</code> <span class=src>fd = socket(AF_INET6, SOCK_DGRAM, 0);</span></li></ul>
 </section>
 <section class="rule warn">
   <header><span class=sev>warn</span><span class=id>QNX015</span><h2>glibc-only allocator and process APIs</h2><span class=n>1</span></header>
