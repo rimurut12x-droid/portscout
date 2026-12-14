@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(portable C)
+add_executable(portable src/main.c)
+if(QNX)
+  target_link_libraries(portable socket)
+endif()

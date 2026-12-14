@@ -1,0 +1,423 @@
+{
+  "root": "open62541@0bae32c",
+  "files_scanned": 2308,
+  "source_files": 681,
+  "build_files": 34,
+  "loc": 423811,
+  "build_system": "cmake",
+  "counts": {
+    "blocker": 12,
+    "warn": 5,
+    "check": 15
+  },
+  "readiness": 59,
+  "suppressed": {
+    "other_os": 8,
+    "probe": 2,
+    "platform_file": 0
+  },
+  "findings": [
+    {
+      "rule": "QNXB03",
+      "severity": "warn",
+      "file": "CMakeLists.txt",
+      "line": 521,
+      "text": "list(APPEND pkgcfg_libsprivate \"-lpthread\")",
+      "title": "Unconditional -lrt / -ldl / -lpthread",
+      "why": "On QNX these functions are part of libc; there is no librt or libdl, so a hard -lrt or -ldl fails to link.",
+      "fix": "Link them only on Linux (`if(CMAKE_SYSTEM_NAME STREQUAL \"Linux\")`), or use find_library() and skip when missing. For threads prefer `find_package(Threads)` and Threads::Threads.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: QNX branch links `m socket`, not `dl` or `rt`"
+      ]
+    },
+    {
+      "rule": "QNXB05",
+      "severity": "check",
+      "file": "CMakeLists.txt",
+      "line": 1893,
+      "text": "if(CMAKE_SYSTEM_NAME STREQUAL \"Linux\" AND NOT UA_ARCHITECTURE_FREERTOS)",
+      "title": "Build logic gated on Linux only",
+      "why": "Features enabled only for Linux are silently dropped on QNX; Linux-only sources may be selected for UNIX.",
+      "fix": "Review each branch; add `OR QNX` where the code is POSIX, or a QNX-specific branch.",
+      "evidence": [
+        "qnx-ports/restbed CMakeLists.txt: `if ( UNIX AND NOT APPLE AND NOT QNX)`"
+      ]
+    },
+    {
+      "rule": "QNX004",
+      "severity": "blocker",
+      "file": "arch/lwip/eventloop_lwip.c",
+      "line": 279,
+      "text": "# ifdef CLOCK_MONOTONIC_RAW",
+      "title": "CLOCK_MONOTONIC_RAW / CLOCK_BOOTTIME",
+      "why": "These Linux-specific clock ids are not defined by QNX.",
+      "fix": "Use CLOCK_MONOTONIC. For cycle-accurate timing, ClockCycles() with SYSPAGE_ENTRY(qtime)->cycles_per_sec.",
+      "evidence": [
+        "qnx-ports/pistache include/pistache/winornix.h: QNX clock table omits CLOCK_MONOTONIC_RAW and the _COARSE clocks"
+      ]
+    },
+    {
+      "rule": "QNX004",
+      "severity": "blocker",
+      "file": "arch/lwip/eventloop_lwip.c",
+      "line": 280,
+      "text": "el->clockSourceMonotonic = CLOCK_MONOTONIC_RAW;",
+      "title": "CLOCK_MONOTONIC_RAW / CLOCK_BOOTTIME",
+      "why": "These Linux-specific clock ids are not defined by QNX.",
+      "fix": "Use CLOCK_MONOTONIC. For cycle-accurate timing, ClockCycles() with SYSPAGE_ENTRY(qtime)->cycles_per_sec.",
+      "evidence": [
+        "qnx-ports/pistache include/pistache/winornix.h: QNX clock table omits CLOCK_MONOTONIC_RAW and the _COARSE clocks"
+      ]
+    },
+    {
+      "rule": "QNX019",
+      "severity": "check",
+      "file": "arch/lwip/eventloop_lwip.h",
+      "line": 216,
+      "text": "#ifndef MSG_NOSIGNAL",
+      "title": "MSG_NOSIGNAL / SOCK_CLOEXEC / accept4 / pipe2",
+      "why": "Newer Linux socket and descriptor flags arrived in QNX at different releases (some are io-sock only).",
+      "fix": "Verify each symbol in your SDP 8.0 headers; fall back to fcntl(FD_CLOEXEC/O_NONBLOCK) and SO_NOSIGPIPE or SIGPIPE ignore.",
+      "evidence": []
+    },
+    {
+      "rule": "QNX019",
+      "severity": "check",
+      "file": "arch/lwip/eventloop_lwip.h",
+      "line": 217,
+      "text": "#define MSG_NOSIGNAL 0",
+      "title": "MSG_NOSIGNAL / SOCK_CLOEXEC / accept4 / pipe2",
+      "why": "Newer Linux socket and descriptor flags arrived in QNX at different releases (some are io-sock only).",
+      "fix": "Verify each symbol in your SDP 8.0 headers; fall back to fcntl(FD_CLOEXEC/O_NONBLOCK) and SO_NOSIGPIPE or SIGPIPE ignore.",
+      "evidence": []
+    },
+    {
+      "rule": "QNX019",
+      "severity": "check",
+      "file": "arch/lwip/eventloop_lwip_tcp.c",
+      "line": 844,
+      "text": "(buf->length - nWritten), MSG_NOSIGNAL);",
+      "title": "MSG_NOSIGNAL / SOCK_CLOEXEC / accept4 / pipe2",
+      "why": "Newer Linux socket and descriptor flags arrived in QNX at different releases (some are io-sock only).",
+      "fix": "Verify each symbol in your SDP 8.0 headers; fall back to fcntl(FD_CLOEXEC/O_NONBLOCK) and SO_NOSIGPIPE or SIGPIPE ignore.",
+      "evidence": []
+    },
+    {
+      "rule": "QNX019",
+      "severity": "check",
+      "file": "arch/lwip/eventloop_lwip_udp.c",
+      "line": 991,
+      "text": "int flags = MSG_NOSIGNAL;",
+      "title": "MSG_NOSIGNAL / SOCK_CLOEXEC / accept4 / pipe2",
+      "why": "Newer Linux socket and descriptor flags arrived in QNX at different releases (some are io-sock only).",
+      "fix": "Verify each symbol in your SDP 8.0 headers; fall back to fcntl(FD_CLOEXEC/O_NONBLOCK) and SO_NOSIGPIPE or SIGPIPE ignore.",
+      "evidence": []
+    },
+    {
+      "rule": "QNX004",
+      "severity": "blocker",
+      "file": "arch/posix/clock_posix.c",
+      "line": 61,
+      "text": "#elif !defined(CLOCK_MONOTONIC_RAW)",
+      "title": "CLOCK_MONOTONIC_RAW / CLOCK_BOOTTIME",
+      "why": "These Linux-specific clock ids are not defined by QNX.",
+      "fix": "Use CLOCK_MONOTONIC. For cycle-accurate timing, ClockCycles() with SYSPAGE_ENTRY(qtime)->cycles_per_sec.",
+      "evidence": [
+        "qnx-ports/pistache include/pistache/winornix.h: QNX clock table omits CLOCK_MONOTONIC_RAW and the _COARSE clocks"
+      ]
+    },
+    {
+      "rule": "QNX004",
+      "severity": "blocker",
+      "file": "arch/posix/clock_posix.c",
+      "line": 67,
+      "text": "clock_gettime(CLOCK_MONOTONIC_RAW, &ts);",
+      "title": "CLOCK_MONOTONIC_RAW / CLOCK_BOOTTIME",
+      "why": "These Linux-specific clock ids are not defined by QNX.",
+      "fix": "Use CLOCK_MONOTONIC. For cycle-accurate timing, ClockCycles() with SYSPAGE_ENTRY(qtime)->cycles_per_sec.",
+      "evidence": [
+        "qnx-ports/pistache include/pistache/winornix.h: QNX clock table omits CLOCK_MONOTONIC_RAW and the _COARSE clocks"
+      ]
+    },
+    {
+      "rule": "QNX004",
+      "severity": "blocker",
+      "file": "arch/posix/eventloop_glib.c",
+      "line": 532,
+      "text": "# ifdef CLOCK_MONOTONIC_RAW",
+      "title": "CLOCK_MONOTONIC_RAW / CLOCK_BOOTTIME",
+      "why": "These Linux-specific clock ids are not defined by QNX.",
+      "fix": "Use CLOCK_MONOTONIC. For cycle-accurate timing, ClockCycles() with SYSPAGE_ENTRY(qtime)->cycles_per_sec.",
+      "evidence": [
+        "qnx-ports/pistache include/pistache/winornix.h: QNX clock table omits CLOCK_MONOTONIC_RAW and the _COARSE clocks"
+      ]
+    },
+    {
+      "rule": "QNX004",
+      "severity": "blocker",
+      "file": "arch/posix/eventloop_glib.c",
+      "line": 533,
+      "text": "el->clockSourceMonotonic = CLOCK_MONOTONIC_RAW;",
+      "title": "CLOCK_MONOTONIC_RAW / CLOCK_BOOTTIME",
+      "why": "These Linux-specific clock ids are not defined by QNX.",
+      "fix": "Use CLOCK_MONOTONIC. For cycle-accurate timing, ClockCycles() with SYSPAGE_ENTRY(qtime)->cycles_per_sec.",
+      "evidence": [
+        "qnx-ports/pistache include/pistache/winornix.h: QNX clock table omits CLOCK_MONOTONIC_RAW and the _COARSE clocks"
+      ]
+    },
+    {
+      "rule": "QNX004",
+      "severity": "blocker",
+      "file": "arch/posix/eventloop_posix.c",
+      "line": 619,
+      "text": "# ifdef CLOCK_MONOTONIC_RAW",
+      "title": "CLOCK_MONOTONIC_RAW / CLOCK_BOOTTIME",
+      "why": "These Linux-specific clock ids are not defined by QNX.",
+      "fix": "Use CLOCK_MONOTONIC. For cycle-accurate timing, ClockCycles() with SYSPAGE_ENTRY(qtime)->cycles_per_sec.",
+      "evidence": [
+        "qnx-ports/pistache include/pistache/winornix.h: QNX clock table omits CLOCK_MONOTONIC_RAW and the _COARSE clocks"
+      ]
+    },
+    {
+      "rule": "QNX004",
+      "severity": "blocker",
+      "file": "arch/posix/eventloop_posix.c",
+      "line": 620,
+      "text": "el->clockSourceMonotonic = CLOCK_MONOTONIC_RAW;",
+      "title": "CLOCK_MONOTONIC_RAW / CLOCK_BOOTTIME",
+      "why": "These Linux-specific clock ids are not defined by QNX.",
+      "fix": "Use CLOCK_MONOTONIC. For cycle-accurate timing, ClockCycles() with SYSPAGE_ENTRY(qtime)->cycles_per_sec.",
+      "evidence": [
+        "qnx-ports/pistache include/pistache/winornix.h: QNX clock table omits CLOCK_MONOTONIC_RAW and the _COARSE clocks"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "arch/posix/eventloop_posix.c",
+      "line": 948,
+      "text": "int err = epoll_ctl(el->epollfd, EPOLL_CTL_ADD, rfd->fd, &event);",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "arch/posix/eventloop_posix.c",
+      "line": 970,
+      "text": "int err = epoll_ctl(el->epollfd, EPOLL_CTL_MOD, rfd->fd, &event);",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "arch/posix/eventloop_posix.c",
+      "line": 983,
+      "text": "int res = epoll_ctl(el->epollfd, EPOLL_CTL_DEL, rfd->fd, NULL);",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "arch/posix/eventloop_posix.c",
+      "line": 1007,
+      "text": "int events = epoll_wait(el->epollfd, epoll_events, 64, timeout);",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX019",
+      "severity": "check",
+      "file": "arch/posix/eventloop_posix.h",
+      "line": 179,
+      "text": "#ifndef MSG_NOSIGNAL",
+      "title": "MSG_NOSIGNAL / SOCK_CLOEXEC / accept4 / pipe2",
+      "why": "Newer Linux socket and descriptor flags arrived in QNX at different releases (some are io-sock only).",
+      "fix": "Verify each symbol in your SDP 8.0 headers; fall back to fcntl(FD_CLOEXEC/O_NONBLOCK) and SO_NOSIGPIPE or SIGPIPE ignore.",
+      "evidence": []
+    },
+    {
+      "rule": "QNX019",
+      "severity": "check",
+      "file": "arch/posix/eventloop_posix.h",
+      "line": 180,
+      "text": "#define MSG_NOSIGNAL 0",
+      "title": "MSG_NOSIGNAL / SOCK_CLOEXEC / accept4 / pipe2",
+      "why": "Newer Linux socket and descriptor flags arrived in QNX at different releases (some are io-sock only).",
+      "fix": "Verify each symbol in your SDP 8.0 headers; fall back to fcntl(FD_CLOEXEC/O_NONBLOCK) and SO_NOSIGPIPE or SIGPIPE ignore.",
+      "evidence": []
+    },
+    {
+      "rule": "QNX019",
+      "severity": "check",
+      "file": "arch/posix/eventloop_posix_tcp.c",
+      "line": 969,
+      "text": "(buf->length - nWritten), MSG_NOSIGNAL);",
+      "title": "MSG_NOSIGNAL / SOCK_CLOEXEC / accept4 / pipe2",
+      "why": "Newer Linux socket and descriptor flags arrived in QNX at different releases (some are io-sock only).",
+      "fix": "Verify each symbol in your SDP 8.0 headers; fall back to fcntl(FD_CLOEXEC/O_NONBLOCK) and SO_NOSIGPIPE or SIGPIPE ignore.",
+      "evidence": []
+    },
+    {
+      "rule": "QNX019",
+      "severity": "check",
+      "file": "arch/posix/eventloop_posix_udp.c",
+      "line": 972,
+      "text": "int flags = MSG_NOSIGNAL;",
+      "title": "MSG_NOSIGNAL / SOCK_CLOEXEC / accept4 / pipe2",
+      "why": "Newer Linux socket and descriptor flags arrived in QNX at different releases (some are io-sock only).",
+      "fix": "Verify each symbol in your SDP 8.0 headers; fall back to fcntl(FD_CLOEXEC/O_NONBLOCK) and SO_NOSIGPIPE or SIGPIPE ignore.",
+      "evidence": []
+    },
+    {
+      "rule": "QNXB03",
+      "severity": "warn",
+      "file": "arch/posix/posix.cmake",
+      "line": 23,
+      "text": "list(APPEND pkgcfg_libsprivate \"-lpthread\")",
+      "title": "Unconditional -lrt / -ldl / -lpthread",
+      "why": "On QNX these functions are part of libc; there is no librt or libdl, so a hard -lrt or -ldl fails to link.",
+      "fix": "Link them only on Linux (`if(CMAKE_SYSTEM_NAME STREQUAL \"Linux\")`), or use find_library() and skip when missing. For threads prefer `find_package(Threads)` and Threads::Threads.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: QNX branch links `m socket`, not `dl` or `rt`"
+      ]
+    },
+    {
+      "rule": "QNXB03",
+      "severity": "warn",
+      "file": "arch/posix/posix.cmake",
+      "line": 27,
+      "text": "list(APPEND pkgcfg_libsprivate \"-lrt\")",
+      "title": "Unconditional -lrt / -ldl / -lpthread",
+      "why": "On QNX these functions are part of libc; there is no librt or libdl, so a hard -lrt or -ldl fails to link.",
+      "fix": "Link them only on Linux (`if(CMAKE_SYSTEM_NAME STREQUAL \"Linux\")`), or use find_library() and skip when missing. For threads prefer `find_package(Threads)` and Threads::Threads.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: QNX branch links `m socket`, not `dl` or `rt`"
+      ]
+    },
+    {
+      "rule": "QNX010",
+      "severity": "check",
+      "file": "arch/zephyr/eventloop_zephyr.c",
+      "line": 168,
+      "text": "el->ef = eventfd(0, EFD_NONBLOCK);",
+      "title": "eventfd / timerfd / signalfd",
+      "why": "These Linux file-descriptor primitives are not part of the classic QNX API; support varies by release.",
+      "fix": "Check your SDP headers. Portable replacements: a pipe for eventfd, timer_create() with a sigevent pulse for timerfd, sigwaitinfo() for signalfd.",
+      "evidence": []
+    },
+    {
+      "rule": "QNX010",
+      "severity": "check",
+      "file": "arch/zephyr/eventloop_zephyr.c",
+      "line": 747,
+      "text": "\"Eventloop\\t| Error signaling wakeup eventfd (%s)\", errno_str));",
+      "title": "eventfd / timerfd / signalfd",
+      "why": "These Linux file-descriptor primitives are not part of the classic QNX API; support varies by release.",
+      "fix": "Check your SDP headers. Portable replacements: a pipe for eventfd, timer_create() with a sigevent pulse for timerfd, sigwaitinfo() for signalfd.",
+      "evidence": []
+    },
+    {
+      "rule": "QNX019",
+      "severity": "check",
+      "file": "arch/zephyr/eventloop_zephyr.h",
+      "line": 104,
+      "text": "#ifndef MSG_NOSIGNAL",
+      "title": "MSG_NOSIGNAL / SOCK_CLOEXEC / accept4 / pipe2",
+      "why": "Newer Linux socket and descriptor flags arrived in QNX at different releases (some are io-sock only).",
+      "fix": "Verify each symbol in your SDP 8.0 headers; fall back to fcntl(FD_CLOEXEC/O_NONBLOCK) and SO_NOSIGPIPE or SIGPIPE ignore.",
+      "evidence": []
+    },
+    {
+      "rule": "QNX019",
+      "severity": "check",
+      "file": "arch/zephyr/eventloop_zephyr.h",
+      "line": 105,
+      "text": "#define MSG_NOSIGNAL 0",
+      "title": "MSG_NOSIGNAL / SOCK_CLOEXEC / accept4 / pipe2",
+      "why": "Newer Linux socket and descriptor flags arrived in QNX at different releases (some are io-sock only).",
+      "fix": "Verify each symbol in your SDP 8.0 headers; fall back to fcntl(FD_CLOEXEC/O_NONBLOCK) and SO_NOSIGPIPE or SIGPIPE ignore.",
+      "evidence": []
+    },
+    {
+      "rule": "QNX019",
+      "severity": "check",
+      "file": "arch/zephyr/eventloop_zephyr_tcp.c",
+      "line": 786,
+      "text": "(int)(buf->length - nWritten), MSG_NOSIGNAL);",
+      "title": "MSG_NOSIGNAL / SOCK_CLOEXEC / accept4 / pipe2",
+      "why": "Newer Linux socket and descriptor flags arrived in QNX at different releases (some are io-sock only).",
+      "fix": "Verify each symbol in your SDP 8.0 headers; fall back to fcntl(FD_CLOEXEC/O_NONBLOCK) and SO_NOSIGPIPE or SIGPIPE ignore.",
+      "evidence": []
+    },
+    {
+      "rule": "QNXB05",
+      "severity": "check",
+      "file": "examples/CMakeLists.txt",
+      "line": 141,
+      "text": "if(CMAKE_SYSTEM_NAME STREQUAL \"Linux\" OR WIN32)",
+      "title": "Build logic gated on Linux only",
+      "why": "Features enabled only for Linux are silently dropped on QNX; Linux-only sources may be selected for UNIX.",
+      "fix": "Review each branch; add `OR QNX` where the code is POSIX, or a QNX-specific branch.",
+      "evidence": [
+        "qnx-ports/restbed CMakeLists.txt: `if ( UNIX AND NOT APPLE AND NOT QNX)`"
+      ]
+    },
+    {
+      "rule": "QNXB03",
+      "severity": "warn",
+      "file": "examples/CMakeLists.txt",
+      "line": 205,
+      "text": "target_link_libraries(server_pubsub_publish_rt_state_machine \"rt\")",
+      "title": "Unconditional -lrt / -ldl / -lpthread",
+      "why": "On QNX these functions are part of libc; there is no librt or libdl, so a hard -lrt or -ldl fails to link.",
+      "fix": "Link them only on Linux (`if(CMAKE_SYSTEM_NAME STREQUAL \"Linux\")`), or use find_library() and skip when missing. For threads prefer `find_package(Threads)` and Threads::Threads.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: QNX branch links `m socket`, not `dl` or `rt`"
+      ]
+    },
+    {
+      "rule": "QNXB03",
+      "severity": "warn",
+      "file": "examples/CMakeLists.txt",
+      "line": 206,
+      "text": "target_link_libraries(server_pubsub_subscribe_rt_state_machine \"rt\")",
+      "title": "Unconditional -lrt / -ldl / -lpthread",
+      "why": "On QNX these functions are part of libc; there is no librt or libdl, so a hard -lrt or -ldl fails to link.",
+      "fix": "Link them only on Linux (`if(CMAKE_SYSTEM_NAME STREQUAL \"Linux\")`), or use find_library() and skip when missing. For threads prefer `find_package(Threads)` and Threads::Threads.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: QNX branch links `m socket`, not `dl` or `rt`"
+      ]
+    }
+  ]
+}

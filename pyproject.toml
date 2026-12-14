@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portscout"
+version = "0.1.0"
+description = "Find what stops a C/C++ project from building on QNX 8.0, with rules mined from real qnx-ports patches."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+authors = [{ name = "0xmaxzz" }]
+keywords = ["qnx", "porting", "cross-compilation", "static-analysis", "embedded"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Build Tools",
+  "Environment :: Console",
+]
+
+[project.scripts]
+portscout = "portscout.cli:main"
+
+[tool.setuptools]
+packages = ["portscout"]

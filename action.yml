@@ -1,0 +1,24 @@
+name: portscout QNX check
+description: Scan a C/C++ repository for QNX 8.0 porting blockers and fail the job when new ones appear.
+branding:
+  icon: search
+  color: red
+inputs:
+  path:
+    description: Directory to scan
+    default: "."
+  fail-on:
+    description: Fail when findings at this level exist (blocker, warn, check)
+    default: blocker
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: |
+        python -m pip install --quiet "${{ github.action_path }}"
+        portscout scan "${{ inputs.path }}" -f md -n 20 -o portscout-report.md || true
+        cat portscout-report.md >> "$GITHUB_STEP_SUMMARY"
+        portscout scan "${{ inputs.path }}" --no-color --fail-on "${{ inputs.fail-on }}"

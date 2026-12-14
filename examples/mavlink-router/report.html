@@ -1,0 +1,83 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<title>portscout: mavlink-router</title>
+<style>
+:root{--bg:#0e1116;--card:#161b22;--line:#2a313c;--fg:#e6edf3;--dim:#8b949e;--red:#f85149;--amber:#d29922;--cyan:#39c5cf;--green:#3fb950}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,Segoe UI,Inter,sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 24px}
+h1{font-size:28px;margin:0 0 4px}.sub{color:var(--dim);margin:0 0 28px}
+.top{display:grid;grid-template-columns:180px 1fr;gap:20px;margin-bottom:28px}
+.score{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;text-align:center}
+.score b{display:block;font-size:52px;line-height:1;color:var(--red)}
+.score span{color:var(--dim);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{font-size:30px;display:block}.stat.blocker b{color:var(--red)}.stat.warn b{color:var(--amber)}.stat.check b{color:var(--cyan)}
+.meta{color:var(--dim);font-size:13px;grid-column:1/-1}
+.rule{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--dim);border-radius:10px;padding:16px 20px;margin:14px 0}
+.rule.blocker{border-left-color:var(--red)}.rule.warn{border-left-color:var(--amber)}.rule.check{border-left-color:var(--cyan)}
+.rule header{display:flex;align-items:center;gap:10px}.rule h2{font-size:17px;margin:0;flex:1}
+.sev{font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:99px;background:#222a35}
+.blocker .sev{color:var(--red)}.warn .sev{color:var(--amber)}.check .sev{color:var(--cyan)}
+.id{color:var(--dim);font-family:ui-monospace,Menlo,monospace;font-size:13px}.n{font-weight:600}
+.rule p{margin:8px 0;color:#c9d1d9}.ev{font-size:13px;color:var(--dim)}.ev ul{margin:4px 0 0 18px;padding:0}
+.hits{list-style:none;padding:0;margin:10px 0 0;font-size:13px}.hits li{padding:4px 0;border-top:1px solid var(--line)}
+code{font-family:ui-monospace,Menlo,monospace;color:#79c0ff}.src{color:var(--dim);font-family:ui-monospace,Menlo,monospace}
+.more{color:var(--dim)}footer{color:var(--dim);font-size:12px;margin-top:32px}
+</style></head><body><main>
+<h1>mavlink-router</h1><p class=sub>QNX 8.0 porting report by portscout</p>
+<div class=top>
+  <div class=score><b>46</b><span>readiness / 100</span></div>
+  <div class=stats>
+    <div class="stat blocker"><b>9</b>blockers</div>
+    <div class="stat warn"><b>1</b>warnings</div>
+    <div class="stat check"><b>6</b>to check</div>
+    <div class=meta>39 source files, 8,999 lines, build system meson.
+    Skipped 0 hits in other-OS branches, 0 behind feature probes,
+    0 in platform-specific files.</div>
+  </div>
+</div>
+
+<section class="rule blocker">
+  <header><span class=sev>blocker</span><span class=id>QNX001</span><h2>epoll is not available on QNX</h2><span class=n>7</span></header>
+  <p><b>Why</b> QNX 8.0 has no epoll. Event loops that require it fail to compile.</p>
+  <p><b>Fix</b> Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.</p>
+  <div class=ev><b>Seen in qnx-ports</b><ul><li>qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`</li><li>qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX</li><li>qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c</li><li>qnx-ports/epoll (shim repository)</li></ul></div>
+  <ul class=hits><li><code>src/endpoint.cpp:37</code> <span class=src>#include &lt;sys/epoll.h&gt;</span></li><li><code>src/mainloop.cpp:22</code> <span class=src>#include &lt;sys/epoll.h&gt;</span></li><li><code>src/mainloop.cpp:91</code> <span class=src>epollfd = epoll_create1(EPOLL_CLOEXEC);</span></li><li class=more>... 4 more</li></ul>
+</section>
+<section class="rule blocker">
+  <header><span class=sev>blocker</span><span class=id>QNX002</span><h2>Linux kernel headers (&lt;linux/...&gt;)</h2><span class=n>1</span></header>
+  <p><b>Why</b> Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.</p>
+  <p><b>Fix</b> Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).</p>
+  <div class=ev><b>Seen in qnx-ports</b><ul><li>qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX</li></ul></div>
+  <ul class=hits><li><code>src/endpoint.cpp:30</code> <span class=src>#include &lt;linux/serial.h&gt;</span></li></ul>
+</section>
+<section class="rule blocker">
+  <header><span class=sev>blocker</span><span class=id>QNXB01</span><h2>Socket API used but libsocket is never linked</h2><span class=n>1</span></header>
+  <p><b>Why</b> On QNX the BSD socket functions (socket, getaddrinfo, inet_ntop, ...) live in libsocket, not libc. Linking fails with undefined references.</p>
+  <p><b>Fix</b> Add `if(QNX) target_link_libraries(&lt;target&gt; socket) endif()` (CMake) or `LIBS += -lsocket` (make/autotools).</p>
+  <div class=ev><b>Seen in qnx-ports</b><ul><li>qnx-ports/mosquitto client/CMakeLists.txt: `if (QNX) target_link_libraries(mosquitto_pub socket)`</li><li>qnx-ports/libevent CMakeLists.txt: &quot;The socket functions live in libsocket, not libc.&quot;</li></ul></div>
+  <ul class=hits><li><code>examples/arm-authorizer.cpp:353</code> <span class=src>fd = socket(AF_INET, SOCK_STREAM, 0);</span></li></ul>
+</section>
+<section class="rule warn">
+  <header><span class=sev>warn</span><span class=id>QNX015</span><h2>glibc-only allocator and process APIs</h2><span class=n>1</span></header>
+  <p><b>Why</b> These come from glibc, not POSIX, and are missing or different on QNX.</p>
+  <p><b>Fix</b> Guard with `#ifdef __GLIBC__`; use getprogname() for the program name.</p>
+  
+  <ul class=hits><li><code>src/main.cpp:92</code> <span class=src>program_invocation_short_name);</span></li></ul>
+</section>
+<section class="rule check">
+  <header><span class=sev>check</span><span class=id>QNX010</span><h2>eventfd / timerfd / signalfd</h2><span class=n>4</span></header>
+  <p><b>Why</b> These Linux file-descriptor primitives are not part of the classic QNX API; support varies by release.</p>
+  <p><b>Fix</b> Check your SDP headers. Portable replacements: a pipe for eventfd, timer_create() with a sigevent pulse for timerfd, sigwaitinfo() for signalfd.</p>
+  
+  <ul class=hits><li><code>examples/px4-offboard-mode.cpp:47</code> <span class=src>#include &lt;sys/timerfd.h&gt;</span></li><li><code>examples/px4-offboard-mode.cpp:630</code> <span class=src>timeout_fd = timerfd_create(CLOCK_MONOTONIC, 0);</span></li><li><code>src/mainloop.cpp:23</code> <span class=src>#include &lt;sys/timerfd.h&gt;</span></li><li class=more>... 1 more</li></ul>
+</section>
+<section class="rule check">
+  <header><span class=sev>check</span><span class=id>QNX019</span><h2>MSG_NOSIGNAL / SOCK_CLOEXEC / accept4 / pipe2</h2><span class=n>2</span></header>
+  <p><b>Why</b> Newer Linux socket and descriptor flags arrived in QNX at different releases (some are io-sock only).</p>
+  <p><b>Fix</b> Verify each symbol in your SDP 8.0 headers; fall back to fcntl(FD_CLOEXEC/O_NONBLOCK) and SO_NOSIGPIPE or SIGPIPE ignore.</p>
+  
+  <ul class=hits><li><code>src/endpoint.cpp:1538</code> <span class=src>fd = accept4(listener_fd, sock, &amp;addrlen, SOCK_NONBLOCK);</span></li><li><code>src/mainloop.cpp:475</code> <span class=src>fd = socket(AF_INET6, SOCK_STREAM | SOCK_NONBLOCK, 0);</span></li></ul>
+</section>
+<footer>Rules are derived from patches in the qnx-ports organisation. Severity "check" means support depends on SDP version; verify against your SDP headers.</footer>
+</main></body></html>

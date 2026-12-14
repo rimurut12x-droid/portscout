@@ -1,0 +1,237 @@
+{
+  "root": "mavlink-router@5e38c7a",
+  "files_scanned": 79,
+  "source_files": 39,
+  "build_files": 4,
+  "loc": 8999,
+  "build_system": "meson",
+  "counts": {
+    "blocker": 9,
+    "warn": 1,
+    "check": 6
+  },
+  "readiness": 46,
+  "suppressed": {
+    "other_os": 0,
+    "probe": 0,
+    "platform_file": 0
+  },
+  "findings": [
+    {
+      "rule": "QNXB01",
+      "severity": "blocker",
+      "file": "examples/arm-authorizer.cpp",
+      "line": 353,
+      "text": "fd = socket(AF_INET, SOCK_STREAM, 0);",
+      "title": "Socket API used but libsocket is never linked",
+      "why": "On QNX the BSD socket functions (socket, getaddrinfo, inet_ntop, ...) live in libsocket, not libc. Linking fails with undefined references.",
+      "fix": "Add `if(QNX) target_link_libraries(<target> socket) endif()` (CMake) or `LIBS += -lsocket` (make/autotools).",
+      "evidence": [
+        "qnx-ports/mosquitto client/CMakeLists.txt: `if (QNX) target_link_libraries(mosquitto_pub socket)`",
+        "qnx-ports/libevent CMakeLists.txt: \"The socket functions live in libsocket, not libc.\""
+      ]
+    },
+    {
+      "rule": "QNX010",
+      "severity": "check",
+      "file": "examples/px4-offboard-mode.cpp",
+      "line": 47,
+      "text": "#include <sys/timerfd.h>",
+      "title": "eventfd / timerfd / signalfd",
+      "why": "These Linux file-descriptor primitives are not part of the classic QNX API; support varies by release.",
+      "fix": "Check your SDP headers. Portable replacements: a pipe for eventfd, timer_create() with a sigevent pulse for timerfd, sigwaitinfo() for signalfd.",
+      "evidence": []
+    },
+    {
+      "rule": "QNX010",
+      "severity": "check",
+      "file": "examples/px4-offboard-mode.cpp",
+      "line": 630,
+      "text": "timeout_fd = timerfd_create(CLOCK_MONOTONIC, 0);",
+      "title": "eventfd / timerfd / signalfd",
+      "why": "These Linux file-descriptor primitives are not part of the classic QNX API; support varies by release.",
+      "fix": "Check your SDP headers. Portable replacements: a pipe for eventfd, timer_create() with a sigevent pulse for timerfd, sigwaitinfo() for signalfd.",
+      "evidence": []
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "src/endpoint.cpp",
+      "line": 30,
+      "text": "#include <linux/serial.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "src/endpoint.cpp",
+      "line": 37,
+      "text": "#include <sys/epoll.h>",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX019",
+      "severity": "check",
+      "file": "src/endpoint.cpp",
+      "line": 1538,
+      "text": "fd = accept4(listener_fd, sock, &addrlen, SOCK_NONBLOCK);",
+      "title": "MSG_NOSIGNAL / SOCK_CLOEXEC / accept4 / pipe2",
+      "why": "Newer Linux socket and descriptor flags arrived in QNX at different releases (some are io-sock only).",
+      "fix": "Verify each symbol in your SDP 8.0 headers; fall back to fcntl(FD_CLOEXEC/O_NONBLOCK) and SO_NOSIGPIPE or SIGPIPE ignore.",
+      "evidence": []
+    },
+    {
+      "rule": "QNX015",
+      "severity": "warn",
+      "file": "src/main.cpp",
+      "line": 92,
+      "text": "program_invocation_short_name);",
+      "title": "glibc-only allocator and process APIs",
+      "why": "These come from glibc, not POSIX, and are missing or different on QNX.",
+      "fix": "Guard with `#ifdef __GLIBC__`; use getprogname() for the program name.",
+      "evidence": []
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "src/mainloop.cpp",
+      "line": 22,
+      "text": "#include <sys/epoll.h>",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX010",
+      "severity": "check",
+      "file": "src/mainloop.cpp",
+      "line": 23,
+      "text": "#include <sys/timerfd.h>",
+      "title": "eventfd / timerfd / signalfd",
+      "why": "These Linux file-descriptor primitives are not part of the classic QNX API; support varies by release.",
+      "fix": "Check your SDP headers. Portable replacements: a pipe for eventfd, timer_create() with a sigevent pulse for timerfd, sigwaitinfo() for signalfd.",
+      "evidence": []
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "src/mainloop.cpp",
+      "line": 91,
+      "text": "epollfd = epoll_create1(EPOLL_CLOEXEC);",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "src/mainloop.cpp",
+      "line": 110,
+      "text": "if (epoll_ctl(epollfd, EPOLL_CTL_MOD, fd, &epev) < 0) {",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "src/mainloop.cpp",
+      "line": 125,
+      "text": "if (epoll_ctl(epollfd, EPOLL_CTL_ADD, fd, &epev) < 0) {",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "src/mainloop.cpp",
+      "line": 135,
+      "text": "if (epoll_ctl(epollfd, EPOLL_CTL_DEL, fd, nullptr) < 0) {",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "src/mainloop.cpp",
+      "line": 264,
+      "text": "r = epoll_wait(epollfd, events, max_events, -1);",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX019",
+      "severity": "check",
+      "file": "src/mainloop.cpp",
+      "line": 475,
+      "text": "fd = socket(AF_INET6, SOCK_STREAM | SOCK_NONBLOCK, 0);",
+      "title": "MSG_NOSIGNAL / SOCK_CLOEXEC / accept4 / pipe2",
+      "why": "Newer Linux socket and descriptor flags arrived in QNX at different releases (some are io-sock only).",
+      "fix": "Verify each symbol in your SDP 8.0 headers; fall back to fcntl(FD_CLOEXEC/O_NONBLOCK) and SO_NOSIGPIPE or SIGPIPE ignore.",
+      "evidence": []
+    },
+    {
+      "rule": "QNX010",
+      "severity": "check",
+      "file": "src/mainloop.cpp",
+      "line": 513,
+      "text": "t->fd = timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK);",
+      "title": "eventfd / timerfd / signalfd",
+      "why": "These Linux file-descriptor primitives are not part of the classic QNX API; support varies by release.",
+      "fix": "Check your SDP headers. Portable replacements: a pipe for eventfd, timer_create() with a sigevent pulse for timerfd, sigwaitinfo() for signalfd.",
+      "evidence": []
+    }
+  ]
+}

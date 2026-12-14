@@ -1,0 +1,1465 @@
+{
+  "root": "can-utils@8425c53",
+  "files_scanned": 129,
+  "source_files": 94,
+  "build_files": 8,
+  "loc": 38840,
+  "build_system": "cmake",
+  "counts": {
+    "blocker": 108,
+    "warn": 0,
+    "check": 0
+  },
+  "readiness": 55,
+  "suppressed": {
+    "other_os": 0,
+    "probe": 0,
+    "platform_file": 21
+  },
+  "findings": [
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "asc2log.c",
+      "line": 56,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "asc2log.c",
+      "line": 57,
+      "text": "#include <linux/can/error.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "bcmserver.c",
+      "line": 127,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "bcmserver.c",
+      "line": 128,
+      "text": "#include <linux/can/bcm.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNXB01",
+      "severity": "blocker",
+      "file": "bcmserver.c",
+      "line": 178,
+      "text": "if((sl = socket(PF_INET, SOCK_STREAM, 0)) < 0) {",
+      "title": "Socket API used but libsocket is never linked",
+      "why": "On QNX the BSD socket functions (socket, getaddrinfo, inet_ntop, ...) live in libsocket, not libc. Linking fails with undefined references.",
+      "fix": "Add `if(QNX) target_link_libraries(<target> socket) endif()` (CMake) or `LIBS += -lsocket` (make/autotools).",
+      "evidence": [
+        "qnx-ports/mosquitto client/CMakeLists.txt: `if (QNX) target_link_libraries(mosquitto_pub socket)`",
+        "qnx-ports/libevent CMakeLists.txt: \"The socket functions live in libsocket, not libc.\""
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "calc-bit-timing/compat.h",
+      "line": 11,
+      "text": "#include <linux/can/netlink.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "calc-bit-timing/compat.h",
+      "line": 12,
+      "text": "#include <linux/types.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "canbusload.c",
+      "line": 64,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "canbusload.c",
+      "line": 65,
+      "text": "#include <linux/can/raw.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "candump.c",
+      "line": 57,
+      "text": "#include <sys/epoll.h>",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "candump.c",
+      "line": 64,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "candump.c",
+      "line": 65,
+      "text": "#include <linux/can/raw.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "candump.c",
+      "line": 66,
+      "text": "#include <linux/net_tstamp.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "candump.c",
+      "line": 508,
+      "text": "fd_epoll = epoll_create(1);",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "candump.c",
+      "line": 528,
+      "text": "if (epoll_ctl(fd_epoll, EPOLL_CTL_ADD, obj->s, &event_setup)) {",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "candump.c",
+      "line": 748,
+      "text": "num_events = epoll_wait(fd_epoll, events_pending, currmax, timeout_ms);",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "canerrsim.c",
+      "line": 24,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "canerrsim.c",
+      "line": 25,
+      "text": "#include <linux/can/error.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "canerrsim.c",
+      "line": 26,
+      "text": "#include <linux/can/raw.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "canfdtest.c",
+      "line": 41,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "canfdtest.c",
+      "line": 42,
+      "text": "#include <linux/can/raw.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "canframelen.h",
+      "line": 50,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "cangen.c",
+      "line": 69,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "cangen.c",
+      "line": 70,
+      "text": "#include <linux/can/raw.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "cangen.c",
+      "line": 71,
+      "text": "#include <linux/net_tstamp.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "cangw.c",
+      "line": 47,
+      "text": "#include <linux/can/gw.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "cangw.c",
+      "line": 48,
+      "text": "#include <linux/netlink.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "cangw.c",
+      "line": 49,
+      "text": "#include <linux/rtnetlink.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "canlogserver.c",
+      "line": 64,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "canlogserver.c",
+      "line": 65,
+      "text": "#include <linux/can/raw.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "canlogserver.c",
+      "line": 66,
+      "text": "#include <linux/sockios.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "canplayer.c",
+      "line": 52,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "canplayer.c",
+      "line": 53,
+      "text": "#include <linux/can/raw.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "cansend.c",
+      "line": 54,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "cansend.c",
+      "line": 55,
+      "text": "#include <linux/can/raw.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "cansequence.c",
+      "line": 27,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "cansequence.c",
+      "line": 28,
+      "text": "#include <linux/can/raw.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "cansniffer.c",
+      "line": 65,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "cansniffer.c",
+      "line": 66,
+      "text": "#include <linux/can/raw.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "cansniffer.c",
+      "line": 67,
+      "text": "#include <linux/sockios.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "isobusfs/isobusfs_cli.h",
+      "line": 7,
+      "text": "#include <sys/epoll.h>",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isobusfs/isobusfs_cmn.c",
+      "line": 15,
+      "text": "#include <linux/errqueue.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isobusfs/isobusfs_cmn.c",
+      "line": 16,
+      "text": "#include <linux/net_tstamp.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isobusfs/isobusfs_cmn.c",
+      "line": 17,
+      "text": "#include <linux/netlink.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isobusfs/isobusfs_cmn.h",
+      "line": 11,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isobusfs/isobusfs_cmn.h",
+      "line": 12,
+      "text": "#include <linux/kernel.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isobusfs/isobusfs_cmn_fa.h",
+      "line": 7,
+      "text": "#include <linux/kernel.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isobusfs/isobusfs_srv.c",
+      "line": 17,
+      "text": "#include <linux/net_tstamp.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "isobusfs/isobusfs_srv.h",
+      "line": 9,
+      "text": "#include <sys/epoll.h>",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isobusfs/isobusfs_srv_cm.c",
+      "line": 29,
+      "text": "#include <linux/kernel.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isotpdump.c",
+      "line": 58,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isotpdump.c",
+      "line": 59,
+      "text": "#include <linux/can/raw.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isotpdump.c",
+      "line": 60,
+      "text": "#include <linux/sockios.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isotpperf.c",
+      "line": 58,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isotpperf.c",
+      "line": 59,
+      "text": "#include <linux/can/raw.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isotpperf.c",
+      "line": 60,
+      "text": "#include <linux/sockios.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isotprecv.c",
+      "line": 56,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isotprecv.c",
+      "line": 57,
+      "text": "#include <linux/can/isotp.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isotpsend.c",
+      "line": 56,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isotpsend.c",
+      "line": 57,
+      "text": "#include <linux/can/isotp.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isotpserver.c",
+      "line": 77,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isotpserver.c",
+      "line": 78,
+      "text": "#include <linux/can/isotp.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isotpsniffer.c",
+      "line": 59,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isotpsniffer.c",
+      "line": 60,
+      "text": "#include <linux/can/isotp.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isotpsniffer.c",
+      "line": 61,
+      "text": "#include <linux/sockios.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isotptun.c",
+      "line": 67,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isotptun.c",
+      "line": 68,
+      "text": "#include <linux/can/isotp.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "isotptun.c",
+      "line": 69,
+      "text": "#include <linux/if_tun.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "j1939_timedate/j1939_timedate_cli.c",
+      "line": 8,
+      "text": "#include <linux/kernel.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "j1939_timedate/j1939_timedate_cmn.h",
+      "line": 10,
+      "text": "#include <sys/epoll.h>",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "j1939_timedate/j1939_timedate_cmn.h",
+      "line": 12,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "j1939_timedate/j1939_timedate_cmn.h",
+      "line": 13,
+      "text": "#include <linux/kernel.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "j1939_timedate/j1939_timedate_srv.c",
+      "line": 8,
+      "text": "#include <linux/kernel.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "j1939_vehicle_position/j1939_vehicle_position_cmn.h",
+      "line": 10,
+      "text": "#include <sys/epoll.h>",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "j1939_vehicle_position/j1939_vehicle_position_cmn.h",
+      "line": 12,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "j1939_vehicle_position/j1939_vehicle_position_cmn.h",
+      "line": 13,
+      "text": "#include <linux/kernel.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "j1939_vehicle_position/j1939_vehicle_position_srv.c",
+      "line": 8,
+      "text": "#include <linux/kernel.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "j1939acd.c",
+      "line": 23,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "j1939acd.c",
+      "line": 24,
+      "text": "#include <linux/can/j1939.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "j1939cat.c",
+      "line": 19,
+      "text": "#include <linux/errqueue.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "j1939cat.c",
+      "line": 20,
+      "text": "#include <linux/net_tstamp.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "j1939cat.c",
+      "line": 21,
+      "text": "#include <linux/netlink.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "j1939cat.c",
+      "line": 22,
+      "text": "#include <linux/socket.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "lib.c",
+      "line": 50,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "lib.c",
+      "line": 51,
+      "text": "#include <linux/can/error.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "lib.h",
+      "line": 52,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "libj1939.c",
+      "line": 18,
+      "text": "#include <linux/kernel.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "libj1939.c",
+      "line": 24,
+      "text": "#include <sys/epoll.h>",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "libj1939.c",
+      "line": 348,
+      "text": "ret = epoll_ctl(epoll_fd, EPOLL_CTL_ADD, sock, &ev);",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "libj1939.c",
+      "line": 351,
+      "text": "pr_err(\"epoll_ctl(EPOLL_CTL_ADD): %d (%s)\", ret, strerror(ret));",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "libj1939.c",
+      "line": 370,
+      "text": "epoll_fd = epoll_create1(0);",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX001",
+      "severity": "blocker",
+      "file": "libj1939.c",
+      "line": 436,
+      "text": "ret = epoll_wait(cmn->epoll_fd, cmn->epoll_events,",
+      "title": "epoll is not available on QNX",
+      "why": "QNX 8.0 has no epoll. Event loops that require it fail to compile.",
+      "fix": "Use poll()/select(), or QNX ionotify() for edge notification. qnx-ports/epoll provides an epoll-compatible shim when a rewrite is not practical.",
+      "evidence": [
+        "qnx-ports/mosquitto src/CMakeLists.txt: `if (HAVE_SYS_EPOLL_H AND NOT QNX)`",
+        "qnx-ports/pistache include/pistache/emosandlibevdefs.h: epoll replaced by a libevent backend on QNX",
+        "qnx-ports/libuv CMakeLists.txt: QNX builds src/unix/posix-poll.c",
+        "qnx-ports/epoll (shim repository)"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "libj1939.h",
+      "line": 16,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "libj1939.h",
+      "line": 17,
+      "text": "#include <linux/can/j1939.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "log2asc.c",
+      "line": 51,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "log2long.c",
+      "line": 48,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "mcp251xfd/mcp251xfd-dev-coredump.c",
+      "line": 18,
+      "text": "#include <linux/kernel.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "mcp251xfd/mcp251xfd-dump.c",
+      "line": 9,
+      "text": "#include <linux/kernel.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "mcp251xfd/mcp251xfd-main.c",
+      "line": 15,
+      "text": "#include <linux/kernel.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "mcp251xfd/mcp251xfd-regmap.c",
+      "line": 16,
+      "text": "#include <linux/kernel.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "slcan_attach.c",
+      "line": 47,
+      "text": "#include <linux/sockios.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "slcan_attach.c",
+      "line": 48,
+      "text": "#include <linux/tty.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "slcand.c",
+      "line": 27,
+      "text": "#include <linux/serial.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "slcand.c",
+      "line": 28,
+      "text": "#include <linux/sockios.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "slcand.c",
+      "line": 29,
+      "text": "#include <linux/tty.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "slcanpty.c",
+      "line": 42,
+      "text": "#include <linux/can.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "slcanpty.c",
+      "line": 43,
+      "text": "#include <linux/can/raw.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    },
+    {
+      "rule": "QNX002",
+      "severity": "blocker",
+      "file": "slcanpty.c",
+      "line": 44,
+      "text": "#include <linux/sockios.h>",
+      "title": "Linux kernel headers (<linux/...>)",
+      "why": "Headers under linux/ describe the Linux kernel ABI and do not exist in the QNX SDP.",
+      "fix": "Guard the code with `#ifdef __linux__` and provide a QNX path (io-sock, devctl(), or a resource manager).",
+      "evidence": [
+        "qnx-ports/libuv: Linux sources are excluded and src/unix/qnx.c is added for QNX"
+      ]
+    }
+  ]
+}
