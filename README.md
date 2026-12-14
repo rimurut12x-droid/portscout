@@ -2,6 +2,8 @@
 
 **Know what stops your C/C++ project from building on QNX 8.0 before you open the SDP.**
 
+Demo video (under 3 minutes): https://youtu.be/eDh43oOyt9s
+
 portscout is a host-side developer tool for QNX 8.0. Point it at a source tree and it reports the Linux-only APIs, headers and link flags that will break a `qcc` build. Each finding comes with the QNX way to fix it. It can also write a starter port in the [qnx-ports/build-files](https://github.com/qnx-ports/build-files) layout and run in CI as a GitHub Action.
 
 The rules are not guessed. They are mined from **patches QNX engineers already made**: the preprocessor blocks that test `__QNX__` in the qnx-ports forks, plus their build-file changes. Each rule names the fork that handled the same problem. A benchmark replays those real porting sites and shows how many portscout catches, on a training set and on a holdout set.
